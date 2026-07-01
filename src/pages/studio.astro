@@ -1,0 +1,153 @@
+---
+import { Picture } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import studioPhoto from "../assets/img/work/studio-lavoro-bn.jpg";
+import { site } from "../data/site";
+---
+
+<Layout
+  title="Lo Studio — Black Sun Tattoo Studio Bolzano"
+  description="Conosci Black Sun Tattoo Studio a Bolzano: filosofia neotraditional, igiene certificata e l'artista dietro l'ago, Nicola «El Tano»."
+>
+  <header class="page-header">
+    <div class="container page-header__inner reveal">
+      <p class="eyebrow">Studio</p>
+      <h1>Chi siamo</h1>
+      <p class="lead">
+        Uno studio nel cuore di Bolzano, pensato per chi cerca un tatuaggio neotraditional
+        fatto con cura, dal primo schizzo alla guarigione.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--tight studio-bio">
+    <div class="container studio-bio__grid reveal">
+      <div class="gold-frame">
+        <div class="gold-frame__inner frame-corners">
+          <Picture
+            src={studioPhoto}
+            alt={`${site.artist} al lavoro presso ${site.name}, Bolzano`}
+            formats={["avif", "webp"]}
+            fallbackFormat="jpg"
+            widths={[400, 600, 800]}
+            sizes="(min-width: 56rem) 32vw, 90vw"
+          />
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Filosofia</p>
+        <h2>Segno deciso, colore vivo</h2>
+        <p>
+          Black Sun Tattoo Studio nasce intorno a uno stile preciso: il neotraditional, fatto
+          di contorni netti, colori saturi e composizioni che restano leggibili nel tempo.
+          Accanto al neotraditional, sviluppiamo progetti custom su misura per chi arriva con
+          un'idea precisa o vuole costruirla insieme a noi.
+        </p>
+        <p class="muted">
+          [DA COMPLETARE: storia dello studio — anno di apertura, percorso e ispirazione
+          dietro l'apertura di Black Sun Tattoo Studio]
+        </p>
+
+        <p class="eyebrow">L'artista</p>
+        <h3>{site.artist}</h3>
+        <p class="muted">
+          [DA COMPLETARE: bio del titolare — formazione, anni di esperienza, percorso artistico
+          e specializzazioni all'interno dello stile {site.style.toLowerCase()}]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight studio-hygiene">
+    <div class="container reveal">
+      <p class="eyebrow">Fiducia e sicurezza</p>
+      <h2>Igiene, prima di tutto</h2>
+      <p class="lead">
+        In uno studio di tatuaggi l'igiene non è un dettaglio: è la base di ogni lavoro.
+        Per questo lavoriamo solo con materiali certificati e procedure verificabili.
+      </p>
+      <ul class="studio-hygiene__grid">
+        <li class="frame-corners">
+          <h3>Colori certificati</h3>
+          <p class="muted">
+            Pigmenti atossici e anallergici, conformi alle normative europee sui prodotti per
+            tatuaggio.
+          </p>
+        </li>
+        <li class="frame-corners">
+          <h3>Monouso a norma</h3>
+          <p class="muted">
+            Aghi, cartucce e materiale di consumo sterili e monouso, smaltiti secondo legge ad
+            ogni seduta.
+          </p>
+        </li>
+        <li class="frame-corners">
+          <h3>Postazione sanificata</h3>
+          <p class="muted">
+            Ogni postazione viene preparata e sanificata prima di ciascun appuntamento.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight studio-cta">
+    <div class="container reveal">
+      <h2>Hai un'idea in mente?</h2>
+      <p class="lead">Raccontacela: prepariamo insieme il tuo prossimo tatuaggio.</p>
+      <a class="btn btn-primary" href="/contatti">Prenota una consulenza</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-5) var(--space-3);
+    border-bottom: 1px solid rgba(186, 166, 94, 0.2);
+  }
+
+  .page-header__inner {
+    max-width: 50rem;
+  }
+
+  .studio-bio__grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .studio-bio__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  .studio-hygiene__grid {
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .studio-hygiene__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .studio-hygiene__grid li {
+    background: var(--surface-1);
+    border: 1px solid rgba(186, 166, 94, 0.25);
+    padding: var(--space-3);
+  }
+
+  .studio-cta {
+    text-align: center;
+  }
+
+  .studio-cta .lead {
+    margin-inline: auto;
+  }
+</style>

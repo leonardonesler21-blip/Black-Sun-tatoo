@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+---
+
+<Layout
+  title="Privacy Policy — Black Sun Tattoo Studio"
+  description="Informativa sulla privacy di Black Sun Tattoo Studio: come trattiamo i dati inviati tramite il modulo di contatto."
+  noindex={true}
+>
+  <header class="page-header">
+    <div class="container page-header__inner reveal">
+      <p class="eyebrow">Privacy</p>
+      <h1>Informativa sulla privacy</h1>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="container privacy-content reveal">
+      <p>
+        Titolare del trattamento: {site.name}, {site.address.streetAddress},{" "}
+        {site.address.postalCode} {site.address.addressLocality} ({site.address.addressRegion}) —{" "}
+        {site.vatNumber}. Contatto: <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>Dati raccolti</h2>
+      <p>
+        Tramite il modulo contatti raccogliamo nome, email, telefono (facoltativo), tipo di
+        richiesta e il messaggio inviato. Il modulo è gestito dal servizio esterno Web3Forms,
+        che riceve ed inoltra i dati via email senza memorizzarli su un proprio database
+        permanente legato al sito.
+      </p>
+
+      <h2>Finalità</h2>
+      <p>
+        I dati sono trattati esclusivamente per rispondere alla richiesta di informazioni o
+        prenotazione inviata tramite il modulo, sulla base del consenso espresso al momento
+        dell'invio.
+      </p>
+
+      <h2>Conservazione</h2>
+      <p>
+        I dati vengono conservati per il tempo necessario a gestire la richiesta e gli obblighi
+        di legge collegati, salvo richiesta di cancellazione anticipata.
+      </p>
+
+      <h2>Diritti dell'interessato</h2>
+      <p>
+        In qualsiasi momento puoi richiedere accesso, rettifica o cancellazione dei tuoi dati
+        scrivendo a <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <p class="muted">
+        [DA COMPLETARE: revisione legale del testo completo dell'informativa privacy a cura di
+        un consulente, inclusi riferimenti normativi specifici e dati identificativi completi
+        del titolare]
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-5) var(--space-3);
+    border-bottom: 1px solid rgba(186, 166, 94, 0.2);
+  }
+
+  .privacy-content {
+    max-width: 42rem;
+  }
+
+  .privacy-content h2 {
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    color: var(--color-gold);
+    margin-top: var(--space-4);
+  }
+</style>

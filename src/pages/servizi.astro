@@ -1,0 +1,125 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { services, site } from "../data/site";
+---
+
+<Layout
+  title="Servizi: Tatuaggi, Trucco Permanente, Piercing — Black Sun Tattoo Bolzano"
+  description="Tatuaggi neotraditional e custom, trucco permanente e piercing a Bolzano. Scopri cosa aspettarti da ogni servizio di Black Sun Tattoo Studio."
+>
+  <header class="page-header">
+    <div class="container page-header__inner reveal">
+      <p class="eyebrow">Servizi</p>
+      <h1>Cosa facciamo</h1>
+      <p class="lead">
+        Tre percorsi, un solo standard: cura del dettaglio, materiali certificati e un confronto
+        chiaro prima di iniziare.
+      </p>
+    </div>
+  </header>
+
+  {
+    services.map((service, i) => (
+      <section
+        id={service.id}
+        class={`section section--tight service-block ${i % 2 ? "service-block--alt" : ""}`}
+      >
+        <div class="container service-block__inner reveal">
+          <div>
+            <p class="eyebrow">{String(i + 1).padStart(2, "0")}</p>
+            <h2>{service.name}</h2>
+            {service.description.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <div class="service-block__expect frame-corners">
+            <p class="eyebrow">Cosa aspettarti</p>
+            <ul>
+              {service.expect.map((point) => <li>{point}</li>)}
+            </ul>
+            <a class="btn btn-primary" href={`/contatti?richiesta=${service.id}`}>
+              Prenota: {service.name.toLowerCase()}
+            </a>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section--tight services-cta">
+    <div class="container reveal">
+      <h2>Non sai da dove iniziare?</h2>
+      <p class="lead">
+        Scrivici su WhatsApp o compila il modulo contatti: ti aiutiamo a capire qual è il
+        servizio più adatto a te.
+      </p>
+      <div class="services-cta__actions">
+        <a class="btn btn-primary" href="/contatti">Vai ai contatti</a>
+        <a class="btn btn-ghost" href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-5) var(--space-3);
+    border-bottom: 1px solid rgba(186, 166, 94, 0.2);
+  }
+
+  .page-header__inner {
+    max-width: 50rem;
+  }
+
+  .service-block {
+    border-bottom: 1px solid rgba(186, 166, 94, 0.15);
+  }
+
+  .service-block--alt {
+    background: var(--surface-1);
+  }
+
+  .service-block__inner {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .service-block__inner {
+      grid-template-columns: 1.2fr 0.9fr;
+    }
+  }
+
+  .service-block__expect {
+    background: var(--surface-2);
+    border: 1px solid rgba(186, 166, 94, 0.3);
+    padding: var(--space-3);
+  }
+
+  .service-block__expect ul {
+    margin: var(--space-2) 0 var(--space-3);
+    padding-left: 1.1rem;
+    color: var(--color-ivory);
+  }
+
+  .service-block__expect li {
+    margin-bottom: 0.5rem;
+  }
+
+  .services-cta {
+    text-align: center;
+  }
+
+  .services-cta .lead {
+    margin-inline: auto;
+  }
+
+  .services-cta__actions {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+  }
+</style>

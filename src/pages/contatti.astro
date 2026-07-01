@@ -1,0 +1,167 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site } from "../data/site";
+---
+
+<Layout
+  title="Contatti — Black Sun Tattoo Studio Bolzano"
+  description="Prenota un tatuaggio, trucco permanente o piercing a Bolzano. Telefono, WhatsApp, email, indirizzo e orari di Black Sun Tattoo Studio."
+>
+  <header class="page-header">
+    <div class="container page-header__inner reveal">
+      <p class="eyebrow">Contatti</p>
+      <h1>Parliamo del tuo progetto</h1>
+      <p class="lead">
+        Scrivici con un'idea, una foto di riferimento o anche solo una domanda: ti rispondiamo
+        il prima possibile.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--tight contact-page">
+    <div class="container contact-page__grid">
+      <div class="contact-page__form reveal">
+        <h2>Modulo di contatto</h2>
+        <ContactForm />
+      </div>
+
+      <aside class="contact-page__info reveal">
+        <div class="contact-page__quick">
+          <a class="btn btn-primary" href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          <a class="btn btn-ghost" href={site.phoneHref}>Chiama: {site.phone}</a>
+          <a class="btn btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+
+        <div class="contact-page__block">
+          <p class="eyebrow">Indirizzo</p>
+          <address>
+            {site.address.streetAddress}<br />
+            {site.address.postalCode} {site.address.addressLocality} ({site.address.addressRegion})
+          </address>
+          <a class="contact-page__directions" href={site.mapDirectionsUrl} target="_blank" rel="noopener noreferrer">
+            Indicazioni stradali →
+          </a>
+        </div>
+
+        <div class="contact-page__block">
+          <p class="eyebrow">Orari</p>
+          <ul class="contact-page__hours">
+            {site.hours.map((h) => <li><span>{h.days}</span><span>{h.time}</span></li>)}
+          </ul>
+        </div>
+
+        <div class="contact-page__block">
+          <p class="eyebrow">Social</p>
+          <div class="contact-page__social">
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tight contact-map">
+    <div class="container gold-frame reveal">
+      <div class="gold-frame__inner">
+        <iframe
+          title="Mappa: Black Sun Tattoo Studio, Bolzano"
+          src={site.mapEmbedSrc}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-5) var(--space-3);
+    border-bottom: 1px solid rgba(186, 166, 94, 0.2);
+  }
+
+  .page-header__inner {
+    max-width: 50rem;
+  }
+
+  .contact-page__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 56rem) {
+    .contact-page__grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  .contact-page__quick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-page__block {
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-page address {
+    font-style: normal;
+  }
+
+  .contact-page__directions {
+    display: inline-block;
+    margin-top: 0.4rem;
+    color: var(--color-gold);
+    text-decoration: none;
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+  }
+
+  .contact-page__hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contact-page__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: 0.3rem;
+    border-bottom: 1px dotted rgba(141, 132, 107, 0.3);
+  }
+
+  .contact-page__social {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .contact-page__social a {
+    color: var(--color-gold);
+    text-decoration: none;
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+  }
+
+  .contact-map .gold-frame__inner {
+    aspect-ratio: 21 / 9;
+  }
+
+  .contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 36rem) {
+    .contact-map .gold-frame__inner {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

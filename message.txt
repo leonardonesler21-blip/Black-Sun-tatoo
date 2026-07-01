@@ -1,0 +1,91 @@
+# Brief per Claude Code — Sito vetrina "Black Sun Tattoo" (Bolzano)
+
+## Ruolo
+Agisci come senior front-end developer e web designer. Costruisci da zero, in questo progetto, il sito vetrina dello studio di tatuaggi **Black Sun Tattoo** di Bolzano. L'obiettivo non è "un sito che funziona": il risultato estetico deve impressionare il titolare (un tatuatore neotraditional) e i suoi clienti. Cura ogni dettaglio visivo come se fosse il tuo portfolio.
+
+## Asset allegati
+- `logo.png` : logo dello studio, stemma circolare nero e oro, monogramma blackletter "BST" con macchinette/aghi incrociati. E' il riferimento principale dell'identità. Usalo nell'header, nel footer, come favicon e nell'immagine Open Graph.
+- 8 foto di tatuaggi : sono il cuore del sito, vanno nella galleria/portfolio. Sono lavori neotraditional, quindi colorati e ad alto impatto: la UI deve fare da cornice elegante e farli risaltare, non competere con loro. Mettile in `/public/img/work/`.
+
+Ottimizza tutte le immagini (formati moderni AVIF/WebP con fallback, dimensioni responsive, lazy-loading). Non deformarle e non tagliarle male: usa `object-fit` e crop ragionati.
+
+## Identità visiva / art direction
+Riprendi ESATTAMENTE questa palette (nero e oro):
+- Nero / fondo: `#0B0907` (near-black caldo) e `#000000`
+- Oro brillante (accento principale, CTA, dettagli): `#DEBB21`
+- Oro antico (accento secondario, bordi, cornici): `#BAA65E`
+- Bianco sporco (testo su fondo scuro): `#F2EFE6`
+- Testo secondario / muted: oro desaturato circa `#8D846B`
+
+Direzione:
+- UI scura e immersiva. Mood: "stemma araldico + tattoo flash vintage + tocco esoterico raffinato". Premium ma grezzo, mai patinato o in stile SaaS.
+- Tipografia: display blackletter / Old English per i titoli (font tipo UnifrakturCook o alternativa con licenza libera, self-hosted); gotico condensato (es. Oswald) per sottotitoli ed etichette; un sans pulito e leggibile (es. Inter o system-ui) per il corpo del testo. Massimo 2-3 famiglie, caricate in modo performante (`font-display: swap`, self-host).
+- Dettagli decorativi: filetti oro sottili, divisori ornamentali, cornici oro attorno alle foto, fregi d'angolo in stile incisione, una grana/film-grain a overlay molto leggera e discreta (niente che pesi sulle performance). Tutto coerente col logo.
+- Micro-interazioni fluide e sobrie (hover sulle foto, reveal allo scroll), SEMPRE rispettando `prefers-reduced-motion`.
+- Lascia respiro: molto nero, spaziatura generosa, gerarchia tipografica chiara.
+
+## Struttura del sito (multi-pagina, mobile-first)
+1. **Home**: hero a tutto schermo (logo + nome studio in blackletter + tagline forte + CTA "Contatti/Prenota" e link Instagram), anteprima galleria, breve intro studio, servizi in sintesi, mappa e contatti rapidi, footer.
+2. **Portfolio / Galleria**: la pagina chiave. Le 8 foto in griglia elegante con cornici oro, apertura in lightbox, eventuali filtri per stile. Predisponi la griglia per aggiungere altre foto in futuro senza fatica.
+3. **Studio / Chi siamo**: storia, filosofia, il titolare (bio), foto dello studio se disponibili. Metti in evidenza i valori di igiene (colori atossici e anallergici certificati, materiale monouso a norma di legge): e' un punto di fiducia importante.
+4. **Servizi**: tatuaggi (neotraditional e custom), trucco permanente, piercing. Per ciascuno: descrizione, cosa aspettarsi, come prenotare.
+5. **Contatti**: modulo + tutti i recapiti + mappa + orari + bottoni WhatsApp/telefono/email + social.
+
+Navigazione: header sticky con logo e menu; su mobile hamburger pulito, touch target almeno 44px. Footer coerente su tutte le pagine con NAP completo (nome, indirizzo, telefono).
+
+## SEO locale (requisito chiave)
+- Title e meta description unici e ottimizzati per ogni pagina, con keyword locali ("tatuaggi Bolzano", "tattoo studio Bolzano", "neotraditional Bolzano/Bozen", "piercing Bolzano", "trucco permanente Bolzano").
+- Dati strutturati JSON-LD `LocalBusiness` / `TattooParlor`: nome, indirizzo, geo-coordinate, telefono, email, orari, URL, social (`sameAs`), immagine logo. E' cio' che alimenta la ricerca locale e si lega al profilo Google Business.
+- `sitemap.xml` e `robots.txt` generati automaticamente.
+- Open Graph e Twitter Card su ogni pagina (immagine = logo o un lavoro forte).
+- Favicon e touch-icon derivati dal logo.
+- Attributi `alt` descrittivi e localizzati su tutte le immagini; HTML semantico (un solo `h1` per pagina, landmark corretti).
+- URL puliti e parlanti (`/portfolio`, `/servizi`, `/contatti`).
+- Performance come fattore SEO: LCP rapido, immagini ottimizzate, zero JS inutile. Obiettivo Lighthouse 90 o piu' su tutte le metriche.
+
+## Supporto Google Business
+Il profilo Google Business si configura a parte (lato Google), ma il sito deve supportarlo:
+- **NAP identico ovunque**: stesso nome, stesso indirizzo, stesso telefono in header, footer, pagina contatti e schema. Coerenza assoluta, e' cio' che Google incrocia.
+- Mappa Google embeddata nella pagina Contatti + link "Indicazioni stradali".
+- Dati strutturati LocalBusiness (vedi sopra) coerenti col profilo.
+
+## Modulo contatti
+- Campi: nome, email, telefono, tipo di richiesta (tatuaggio / piercing / trucco permanente / info), descrizione idea o stile (textarea), consenso privacy (checkbox GDPR).
+- Invio tramite servizio per siti statici: usa **Web3Forms** (gratuito, solo access key). Metti la chiave in variabile d'ambiente: placeholder `WEB3FORMS_KEY` in `.env`. In alternativa Formspree.
+- Validazione lato client, stati di successo ed errore chiari, honeypot anti-spam.
+- In piu', ben visibili: bottone **WhatsApp** (link `wa.me`), telefono cliccabile (`tel:`), email (`mailto:`). Per uno studio tatuaggi WhatsApp e' spesso il canale principale.
+
+## Multilingua (consigliato per Bolzano)
+Bolzano e' bilingue: molte ricerche locali sono in tedesco. Imposta i18n con **IT (default) + DE**, routing per lingua (`/de/...`) e tag `hreflang` corretti. EN opzionale. Se si parte solo con IT, struttura il codice perche' il DE si possa aggiungere senza rifare tutto.
+
+## Performance e accessibilità
+- Mobile-first, responsive impeccabile (testa da 360px fino a desktop). Niente scroll orizzontale, niente testo minuscolo.
+- WCAG AA: contrasti adeguati. Attenzione all'oro su nero per il testo piccolo, usa il bianco sporco per i testi lunghi. Focus visibili, navigazione da tastiera, `alt` ovunque.
+- `prefers-reduced-motion` rispettato. Font e immagini caricati senza layout shift (CLS vicino a 0).
+
+## Deploy-ready
+- Build statica deployabile gratis su **Netlify / Vercel / Cloudflare Pages**.
+- `README.md` con: come avviare in locale, come buildare, come fare il deploy, dove inserire dominio e chiave del form. Dominio e hosting li acquista e configura il committente: rendi il progetto pronto, non serve che tu compri nulla.
+- Variabili sensibili in `.env`, mai hardcodate.
+
+## Cosa NON fare
+- Niente look da template generico o startup: no card arrotondate stile SaaS, no gradienti viola-azzurri, no emoji, no clipart, no stock photo casuali.
+- Niente Lorem Ipsum nelle sezioni finali: usa i testi forniti; dove mancano, inserisci placeholder CHIARAMENTE marcati `[DA COMPLETARE: ...]`.
+- Niente librerie pesanti se non indispensabili. Niente cookie banner invasivo, ma resta GDPR-aware (privacy policy + consenso nel form).
+- IMPORTANTE: il motivo "sole" deve derivare SOLO dal logo dello studio (sole o eclissi stilizzati). NON usare la ruota solare a 12 raggi (la "Schwarze Sonne" / Sonnenrad) ne' altri simboli esoterici ambigui: sono fraintendibili e fuori contesto.
+
+## Dati dello studio (verificare quelli marcati [VERIFICARE])
+- Nome: **Black Sun Tattoo Studio**, Bolzano (Bozen), Alto Adige
+- Titolare / artista: Nicola "El Tano" [VERIFICARE], stile **neotraditional**
+- Indirizzo: **Corso Libertà 22/A, 39100 Bolzano (BZ)** [VERIFICARE] (trovato anche "Via A. Locatelli 2", confermare quello attuale)
+- Telefono: **+39 0471 1811891** [VERIFICARE]. WhatsApp: si'
+- Email: **blacksun.bolzano@gmail.com** [VERIFICARE]
+- Orari: Lun-Ven 15:00-19:00, Sab 10:00-13:00, Dom chiuso [VERIFICARE]
+- Servizi: tatuaggi (neotraditional e custom), trucco permanente, piercing; colori atossici e anallergici certificati, attrezzature monouso a norma
+- Social: Instagram @blacksun_tattoo, Facebook "Black Sun Tattoo Studio"
+- P.IVA / ragione sociale per footer e privacy: [DA COMPLETARE]
+
+## Output atteso
+Progetto completo e ordinato (struttura cartelle chiara), tutte le pagine sopra, pronto da `npm install && npm run dev`, buildabile e deployabile. Codice pulito, commentato dove serve, componenti riutilizzabili.
+
+Prima di iniziare, se qualcosa non e' chiaro chiedimelo. Poi procedi pagina per pagina partendo dall'identità visiva e dalla Home.

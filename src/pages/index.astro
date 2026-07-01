@@ -1,0 +1,339 @@
+---
+import { Image, Picture } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import SunMark from "../components/SunMark.astro";
+import logo from "../assets/logo/logo.png";
+import { site, services } from "../data/site";
+import { galleryItems } from "../data/gallery";
+
+const previewItems = galleryItems.slice(0, 6);
+---
+
+<Layout
+  title="Black Sun Tattoo Studio — Tatuaggi Neotraditional a Bolzano"
+  description="Studio di tatuaggi a Bolzano specializzato in neotraditional e progetti custom. Trucco permanente e piercing con materiali certificati. Prenota la tua consulenza."
+>
+  <section class="hero">
+    <div class="hero__inner container">
+      <Image src={logo} alt="" width={140} height={140} loading="eager" class="hero__logo" />
+      <p class="eyebrow">Bolzano · Bozen</p>
+      <h1 class="hero__title">Black Sun<br />Tattoo Studio</h1>
+      <p class="hero__tagline">
+        Tatuaggi neotraditional e custom, trucco permanente, piercing.
+        Segno deciso, colori vivi, cura artigianale.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="/contatti">Prenota una consulenza</a>
+        <a
+          class="btn btn-ghost"
+          href={site.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Seguici su Instagram
+        </a>
+      </div>
+    </div>
+    <div class="divider" aria-hidden="true"><SunMark /></div>
+  </section>
+
+  <section class="section section--tight intro">
+    <div class="container intro__grid reveal">
+      <div>
+        <p class="eyebrow">Lo studio</p>
+        <h2>Artigianato dell'ago, a Bolzano</h2>
+        <p class="lead">
+          Black Sun Tattoo Studio nasce dalla passione per il neotraditional: linee pulite,
+          colori saturi, soggetti che raccontano qualcosa. Lavoriamo su progetti custom e
+          accogliamo chi cerca trucco permanente o piercing, sempre con materiali certificati
+          e attenzione assoluta all'igiene.
+        </p>
+        <a class="btn btn-ghost" href="/studio">Scopri lo studio</a>
+      </div>
+      <ul class="intro__values">
+        <li>
+          <span class="intro__value-title">Colori certificati</span>
+          <span class="muted">Pigmenti atossici e anallergici, sicuri sulla pelle.</span>
+        </li>
+        <li>
+          <span class="intro__value-title">Materiale monouso</span>
+          <span class="muted">Strumentazione sterile a norma di legge, per ogni seduta.</span>
+        </li>
+        <li>
+          <span class="intro__value-title">Progetti su misura</span>
+          <span class="muted">Ogni tatuaggio nasce da un confronto diretto con il cliente.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight gallery-preview">
+    <div class="container">
+      <div class="gallery-preview__head reveal">
+        <div>
+          <p class="eyebrow">Portfolio</p>
+          <h2>Lavori recenti</h2>
+        </div>
+        <a class="btn btn-ghost" href="/portfolio">Vedi tutta la galleria</a>
+      </div>
+      <div class="gallery-preview__grid">
+        {
+          previewItems.map((item, i) => (
+            <a href="/portfolio" class="gold-frame reveal" style={`transition-delay:${i * 60}ms`}>
+              <div class="gold-frame__inner frame-corners">
+                <Picture
+                  src={item.image}
+                  alt={item.alt}
+                  formats={["avif", "webp"]}
+                  fallbackFormat="jpg"
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw"
+                  loading={i < 3 ? "eager" : "lazy"}
+                />
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight services-preview">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">Servizi</p>
+        <h2>Cosa facciamo</h2>
+      </div>
+      <div class="services-preview__grid">
+        {
+          services.map((service, i) => (
+            <article class="services-preview__card frame-corners reveal" style={`transition-delay:${i * 80}ms`}>
+              <h3>{service.name}</h3>
+              <p class="muted">{service.short}</p>
+              <a class="services-preview__link" href={`/servizi#${service.id}`}>
+                Scopri di più →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight contact-strip">
+    <div class="container contact-strip__grid reveal">
+      <div>
+        <p class="eyebrow">Vieni a trovarci</p>
+        <h2>{site.address.streetAddress}, Bolzano</h2>
+        <address>
+          {site.address.streetAddress}<br />
+          {site.address.postalCode} {site.address.addressLocality} ({site.address.addressRegion})
+        </address>
+        <ul class="contact-strip__list">
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>
+            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+              Scrivici su WhatsApp
+            </a>
+          </li>
+        </ul>
+        <a class="btn btn-primary" href="/contatti">Vai ai contatti</a>
+      </div>
+      <div class="contact-strip__map gold-frame">
+        <div class="gold-frame__inner">
+          <iframe
+            title="Mappa: Black Sun Tattoo Studio, Bolzano"
+            src={site.mapEmbedSrc}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding-block: var(--space-5);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(222, 187, 33, 0.08), transparent 60%),
+      var(--color-near-black);
+    border-bottom: 1px solid rgba(186, 166, 94, 0.2);
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__logo {
+    border-radius: 50%;
+    margin-bottom: var(--space-2);
+  }
+
+  .hero__title {
+    margin-bottom: var(--space-2);
+  }
+
+  .hero__tagline {
+    color: var(--color-ivory);
+    font-size: 1.1rem;
+    max-width: 38ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+    margin-top: var(--space-3);
+  }
+
+  .intro__grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .intro__grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  .intro__values {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .intro__values li {
+    border-left: 2px solid var(--color-gold-antique);
+    padding-left: var(--space-2);
+  }
+
+  .intro__value-title {
+    display: block;
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.92rem;
+    color: var(--color-gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .gallery-preview__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .gallery-preview__grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 40rem) {
+    .gallery-preview__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .gallery-preview__grid a {
+    text-decoration: none;
+    display: block;
+  }
+
+  .gallery-preview__grid .gold-frame__inner {
+    aspect-ratio: 4 / 5;
+  }
+
+  .services-preview__grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .services-preview__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .services-preview__card {
+    background: var(--surface-1);
+    border: 1px solid rgba(186, 166, 94, 0.25);
+    padding: var(--space-3);
+  }
+
+  .services-preview__link {
+    display: inline-block;
+    margin-top: var(--space-2);
+    color: var(--color-gold);
+    text-decoration: none;
+    font-family: var(--font-label);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-strip__grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  @media (min-width: 56rem) {
+    .contact-strip__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .contact-strip address {
+    font-style: normal;
+    margin-block: var(--space-2);
+  }
+
+  .contact-strip__list {
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .contact-strip__list a {
+    text-decoration: none;
+    color: var(--color-ivory);
+  }
+
+  .contact-strip__list a:hover {
+    color: var(--color-gold);
+  }
+
+  .contact-strip__map .gold-frame__inner {
+    aspect-ratio: 4 / 3;
+  }
+
+  .contact-strip__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

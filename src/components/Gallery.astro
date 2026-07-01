@@ -1,0 +1,326 @@
+---
+import { Picture } from "astro:assets";
+import { galleryItems, galleryCategories, type GalleryCategory } from "../data/gallery";
+
+const filters: Array<{ value: GalleryCategory | "all"; label: string }> = [
+  { value: "all", label: "Tutti" },
+  ...Object.entries(galleryCategories).map(([value, label]) => ({
+    value: value as GalleryCategory,
+    label,
+  })),
+];
+---
+
+<div class="gallery">
+  <div class="gallery__filters" role="group" aria-label="Filtra per stile">
+    {
+      filters.map((filter, i) => (
+        <button
+          type="button"
+          class="gallery__filter"
+          data-filter={filter.value}
+          aria-pressed={i === 0 ? "true" : "false"}
+        >
+          {filter.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <ul class="gallery__grid">
+    {
+      galleryItems.map((item, i) => (
+        <li class="gallery__item reveal" data-category={item.category} style={`transition-delay:${(i % 4) * 70}ms`}>
+          <button
+            type="button"
+            class="gold-frame gallery__trigger"
+            data-index={i}
+            aria-label={`Apri in dimensione grande: ${item.alt}`}
+          >
+            <span class="gold-frame__inner frame-corners">
+              <Picture
+                src={item.image}
+                alt={item.alt}
+                formats={["avif", "webp"]}
+                fallbackFormat="jpg"
+                widths={[360, 540, 720]}
+                sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw"
+                loading={i < 4 ? "eager" : "lazy"}
+              />
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="gallery__empty muted" hidden>Nessun lavoro per questo filtro al momento.</p>
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox__backdrop" data-close></div>
+  <div
+    class="lightbox__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Anteprima tatuaggio"
+  >
+    <button type="button" class="lightbox__close" data-close aria-label="Chiudi anteprima">
+      ✕
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" data-prev aria-label="Lavoro precedente">
+      ‹
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="sr-only"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" data-next aria-label="Lavoro successivo">
+      ›
+    </button>
+  </div>
+</div>
+
+<style>
+  .gallery__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .gallery__filter {
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    background: transparent;
+    color: var(--color-ivory);
+    border: 1px solid var(--color-gold-antique);
+    border-radius: var(--radius-frame);
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+    min-height: 44px;
+    transition: background var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
+  }
+
+  .gallery__filter[aria-pressed="true"] {
+    background: var(--color-gold);
+    color: var(--color-near-black);
+    border-color: var(--color-gold);
+  }
+
+  .gallery__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 40rem) {
+    .gallery__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .gallery__item[hidden] {
+    display: none;
+  }
+
+  .gallery__trigger {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    border: 0;
+    background: linear-gradient(155deg, var(--color-gold-antique), #6f6238 60%, var(--color-gold-antique));
+    cursor: pointer;
+  }
+
+  .gallery__trigger .gold-frame__inner {
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery__trigger:hover img,
+  .gallery__trigger:focus-visible img {
+    transform: scale(1.04);
+  }
+
+  .gallery__trigger img {
+    transition: transform var(--motion-base) var(--ease);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+  }
+
+  .lightbox__dialog {
+    position: relative;
+    z-index: 1;
+    max-width: min(92vw, 60rem);
+    max-height: 88vh;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .lightbox__figure {
+    margin: 0;
+    max-height: 88vh;
+  }
+
+  .lightbox__figure img {
+    max-height: 88vh;
+    max-width: 100%;
+    object-fit: contain;
+    border: 1px solid var(--color-gold-antique);
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: -2.8rem;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--color-gold-antique);
+    color: var(--color-ivory);
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  .lightbox__nav {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    background: transparent;
+    border: 1px solid var(--color-gold-antique);
+    color: var(--color-gold);
+    font-size: 1.6rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  @media (max-width: 40rem) {
+    .lightbox__dialog {
+      flex-direction: column;
+    }
+
+    .lightbox__nav {
+      align-self: center;
+    }
+  }
+</style>
+
+<script>
+  import { galleryItems as data } from "../data/gallery";
+
+  const items = Array.from(document.querySelectorAll<HTMLLIElement>(".gallery__item"));
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>(".gallery__filter");
+  const emptyMsg = document.querySelector(".gallery__empty");
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      const value = btn.dataset.filter;
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const show = value === "all" || item.dataset.category === value;
+        item.hidden = !show;
+        if (show) visibleCount++;
+      });
+      emptyMsg?.toggleAttribute("hidden", visibleCount !== 0);
+    });
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const triggers = document.querySelectorAll<HTMLButtonElement>(".gallery__trigger");
+  let currentIndex = 0;
+  let lastFocused: HTMLElement | null = null;
+
+  const images = (data as Array<{ alt: string }>).map((item, i) => {
+    const imgEl = triggers[i]?.querySelector("img");
+    return { alt: item.alt, src: imgEl?.currentSrc || imgEl?.src || "" };
+  });
+
+  function openLightbox(index: number) {
+    if (!lightbox || !lightboxImg) return;
+    currentIndex = index;
+    const entry = images[index];
+    lightboxImg.src = entry.src;
+    lightboxImg.alt = entry.alt;
+    if (lightboxCaption) lightboxCaption.textContent = entry.alt;
+    lastFocused = document.activeElement as HTMLElement;
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    (lightbox.querySelector("[data-close]") as HTMLElement)?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    lastFocused?.focus();
+  }
+
+  function showRelative(delta: number) {
+    const visibleIndexes = items
+      .map((item, i) => ({ item, i }))
+      .filter(({ item }) => !item.hidden)
+      .map(({ i }) => i);
+    if (!visibleIndexes.length) return;
+    const pos = visibleIndexes.indexOf(currentIndex);
+    const nextPos = (pos + delta + visibleIndexes.length) % visibleIndexes.length;
+    openLightbox(visibleIndexes[nextPos]);
+  }
+
+  triggers.forEach((trigger, i) => {
+    trigger.addEventListener("click", () => openLightbox(i));
+  });
+
+  lightbox?.querySelectorAll("[data-close]").forEach((el) =>
+    el.addEventListener("click", closeLightbox)
+  );
+
+  lightbox?.querySelector("[data-prev]")?.addEventListener("click", () => showRelative(-1));
+  lightbox?.querySelector("[data-next]")?.addEventListener("click", () => showRelative(1));
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") showRelative(-1);
+    if (event.key === "ArrowRight") showRelative(1);
+    if (event.key === "Tab") {
+      const focusable = lightbox.querySelectorAll<HTMLElement>("button");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+</script>
