@@ -1,0 +1,391 @@
+---
+// Web3Forms key must be set in .env as PUBLIC_WEB3FORMS_KEY
+const WEB3FORMS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
+---
+
+<form
+  id="contact-form"
+  class="contact-form"
+  novalidate
+  aria-label="Modulo di contatto"
+>
+  <!-- Honeypot anti-spam -->
+  <input
+    type="text"
+    name="botcheck"
+    class="contact-form__honeypot"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+
+  <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+  <input type="hidden" name="subject" value="Nuova richiesta — Black Sun Tattoo Studio" />
+  <input type="hidden" name="from_name" value="Black Sun Tattoo — Sito Web" />
+  <input type="hidden" name="redirect" value="false" />
+
+  <div class="contact-form__row">
+    <div class="contact-form__field">
+      <label for="name" class="contact-form__label">Nome e cognome <span aria-hidden="true">*</span></label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        class="contact-form__input"
+        required
+        autocomplete="name"
+        placeholder="Mario Rossi"
+      />
+      <span class="contact-form__error" aria-live="polite">Inserisci il tuo nome</span>
+    </div>
+
+    <div class="contact-form__field">
+      <label for="email" class="contact-form__label">Email <span aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="contact-form__input"
+        required
+        autocomplete="email"
+        placeholder="mario@esempio.it"
+      />
+      <span class="contact-form__error" aria-live="polite">Inserisci un indirizzo email valido</span>
+    </div>
+  </div>
+
+  <div class="contact-form__row">
+    <div class="contact-form__field">
+      <label for="phone" class="contact-form__label">Telefono</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        class="contact-form__input"
+        autocomplete="tel"
+        placeholder="+39 333 000 0000"
+      />
+    </div>
+
+    <div class="contact-form__field">
+      <label for="request-type" class="contact-form__label">Tipo di richiesta <span aria-hidden="true">*</span></label>
+      <select id="request-type" name="request_type" class="contact-form__select" required>
+        <option value="" disabled selected>Seleziona…</option>
+        <option value="tatuaggio">Tatuaggio</option>
+        <option value="piercing">Piercing</option>
+        <option value="trucco-permanente">Trucco permanente</option>
+        <option value="info">Informazioni generali</option>
+      </select>
+      <span class="contact-form__error" aria-live="polite">Seleziona un tipo di richiesta</span>
+    </div>
+  </div>
+
+  <div class="contact-form__field">
+    <label for="message" class="contact-form__label">Descrivi la tua idea o richiesta <span aria-hidden="true">*</span></label>
+    <textarea
+      id="message"
+      name="message"
+      class="contact-form__textarea"
+      required
+      rows="5"
+      placeholder="Raccontami cosa hai in mente: stile, zona del corpo, dimensioni, riferimenti visivi…"
+    ></textarea>
+    <span class="contact-form__error" aria-live="polite">Descrivi la tua richiesta</span>
+  </div>
+
+  <div class="contact-form__field contact-form__field--checkbox">
+    <label class="contact-form__checkbox-label">
+      <input
+        type="checkbox"
+        id="privacy"
+        name="privacy"
+        class="contact-form__checkbox"
+        required
+      />
+      <span>
+        Ho letto e accetto la <a href="/privacy" class="contact-form__link" target="_blank" rel="noopener">Privacy Policy</a>.
+        I miei dati saranno utilizzati esclusivamente per rispondere a questa richiesta.
+        <span aria-hidden="true"> *</span>
+      </span>
+    </label>
+    <span class="contact-form__error" aria-live="polite">Devi accettare la privacy policy per inviare il modulo</span>
+  </div>
+
+  <div class="contact-form__actions">
+    <button type="submit" class="btn btn-primary contact-form__submit">
+      Invia richiesta
+    </button>
+    <p class="contact-form__required-note"><span aria-hidden="true">*</span> Campi obbligatori</p>
+  </div>
+
+  <div class="contact-form__status" role="status" aria-live="polite" aria-atomic="true"></div>
+</form>
+
+<style>
+  .contact-form__honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .contact-form__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 40rem) {
+    .contact-form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .contact-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .contact-form__label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold-muted);
+  }
+
+  .contact-form__input,
+  .contact-form__select,
+  .contact-form__textarea {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(186, 166, 94, 0.3);
+    border-radius: 2px;
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+
+  .contact-form__input::placeholder,
+  .contact-form__textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 0.6;
+  }
+
+  .contact-form__input:focus,
+  .contact-form__select:focus,
+  .contact-form__textarea:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 2px rgba(222, 187, 33, 0.2);
+  }
+
+  .contact-form__select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23BAA65E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  .contact-form__select option {
+    background: var(--color-bg);
+    color: var(--color-ivory);
+  }
+
+  .contact-form__textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  /* Progressive validation: red border only after the field has been touched */
+  .contact-form__input.is-touched:invalid,
+  .contact-form__select.is-touched:invalid,
+  .contact-form__textarea.is-touched:invalid {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.2);
+  }
+
+  .contact-form__error {
+    color: #e74c3c;
+    font-size: 0.8rem;
+    display: none;
+  }
+
+  .contact-form__input.is-touched:invalid ~ .contact-form__error,
+  .contact-form__select.is-touched:invalid ~ .contact-form__error,
+  .contact-form__textarea.is-touched:invalid ~ .contact-form__error {
+    display: block;
+  }
+
+  .contact-form__field--checkbox {
+    gap: var(--space-2);
+  }
+
+  .contact-form__checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+
+  .contact-form__checkbox {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    accent-color: var(--color-gold);
+    cursor: pointer;
+  }
+
+  .contact-form__checkbox.is-touched:invalid {
+    outline: 2px solid #c0392b;
+    outline-offset: 2px;
+  }
+
+  .contact-form__checkbox.is-touched:invalid ~ span {
+    color: #e74c3c;
+  }
+
+  .contact-form__link {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .contact-form__link:hover {
+    color: var(--color-ivory);
+  }
+
+  .contact-form__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .contact-form__required-note {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    opacity: 0.7;
+  }
+
+  .contact-form__submit {
+    min-width: 12rem;
+  }
+
+  .contact-form__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .contact-form__status {
+    padding: var(--space-3) var(--space-4);
+    border-radius: 2px;
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .contact-form__status.is-success {
+    display: block;
+    background: rgba(39, 174, 96, 0.15);
+    border: 1px solid rgba(39, 174, 96, 0.4);
+    color: #27ae60;
+  }
+
+  .contact-form__status.is-error {
+    display: block;
+    background: rgba(192, 57, 43, 0.15);
+    border: 1px solid rgba(192, 57, 43, 0.4);
+    color: #e74c3c;
+  }
+</style>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector(".contact-form__status") as HTMLElement;
+    const submit = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const fields = Array.from(
+      form.querySelectorAll<HTMLElement>("input:not([type=hidden]):not(.contact-form__honeypot), select, textarea")
+    );
+
+    // Pre-select request type from ?richiesta= query param
+    const urlParams = new URLSearchParams(window.location.search);
+    const richiesta = urlParams.get("richiesta");
+    if (richiesta) {
+      const select = form.querySelector<HTMLSelectElement>("#request-type");
+      if (select) select.value = richiesta;
+    }
+
+    // Mark a field as touched on blur so validation styles appear
+    fields.forEach((field) => {
+      field.addEventListener("blur", () => field.classList.add("is-touched"));
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Mark all fields touched to show all validation errors
+      fields.forEach((f) => f.classList.add("is-touched"));
+
+      if (!form.checkValidity()) {
+        const firstInvalid = fields.find(
+          (f) => f instanceof HTMLInputElement || f instanceof HTMLSelectElement || f instanceof HTMLTextAreaElement
+            ? !f.validity.valid
+            : false
+        );
+        (firstInvalid as HTMLElement | undefined)?.focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = "Invio in corso…";
+      status.className = "contact-form__status";
+      status.textContent = "";
+
+      try {
+        const data = new FormData(form);
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: data,
+        });
+        const json = await res.json();
+
+        if (json.success) {
+          status.className = "contact-form__status is-success";
+          status.textContent =
+            "Messaggio inviato! Ti risponderemo entro 24-48 ore. Puoi anche scriverci su WhatsApp per una risposta più rapida.";
+          form.reset();
+          fields.forEach((f) => f.classList.remove("is-touched"));
+        } else {
+          throw new Error(json.message ?? "Errore sconosciuto");
+        }
+      } catch (err) {
+        status.className = "contact-form__status is-error";
+        status.textContent =
+          "Non è stato possibile inviare il messaggio. Riprova oppure contattaci direttamente via WhatsApp o email.";
+        console.error("[ContactForm]", err);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = "Invia richiesta";
+      }
+    });
+  }
+</script>
